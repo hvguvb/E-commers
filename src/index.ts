@@ -1,6 +1,7 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import userRoute from './routs/userRout';
+import { seedInitialProducts } from './services/productService';
 const app = express()
 const PORT=3001
 
@@ -10,8 +11,9 @@ mongoose
 .connect("mongodb://localhost:27017/e-ecommoric")
 .then(()=>console.log("DB connected"))
 .catch((err)=>console.log("DB connection error",err))
-
+seedInitialProducts()
 app.use('/user', userRoute)
+
 app.listen(PORT,()=>{
     console.log(`Server is running on port ${PORT}`)
 })
