@@ -5,7 +5,7 @@ interface IcartForUser{
 }
 const creatCartForUser = async ({userID}:IcartForUser)=>{
 
-    const cart = await cartModel.create({userID})
+    const cart = await cartModel.create({ userID, totalAmount :0})
     await cart.save()
     return cart
 

@@ -17,6 +17,7 @@ export interface Icart extends Document{
     itmes : IcardItem[]
     totalprice :number
     status : 'active' | 'completed' 
+    totalAmount : number
 }
 const cartItemSchema : Schema = new Schema<IcardItem>({
 
@@ -30,9 +31,9 @@ const IcartSchema : Schema = new Schema<Icart>({
 
     userID : {type:Schema.Types.ObjectId,ref:"user",required:true},
     itmes : [cartItemSchema],
-    totalprice : {type:Number,required:true,},
-    status : {type:String,enum:cartStatusEnum,default:'active'}
-
+    totalprice : {type:Number, default:0},
+    status : {type:String,enum:cartStatusEnum,default:'active'},
+    totalAmount : {type:Number,default:0}
 
 })
 
