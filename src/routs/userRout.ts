@@ -5,8 +5,16 @@ import { login, register } from '../services/userService';
 
     router.post('/register',async(req,res)=>{
         const {firstName , lastName , email , password} = req.body
-        const {statusCode , data} =await register({firstName , lastName , email, password})
+        const missing: string[] = []
+        if (!firstName) missing.push('firstName')
+        if (!lastName) missing.push('lastName')
+        if (!email) missing.push('email')
+        if (!password) missing.push('password')
+        if (missing.length > 0) {
+            return res.status(400).send({ error: 'Missing required fields', missing })
+        }
 
+        const {statusCode , data} = await register({firstName , lastName , email, password})
         res.status(statusCode).send(data)
 
     })

@@ -11,16 +11,25 @@ interface registerData {
 }
 
 export const register =async ({ firstName , lastName, email , password}: registerData)=>{
-    const findUser =await userModel.findOne({email})
-    if(findUser){
-        return {data: "user already exists", statusCode:400}
+    if (!firstName || !lastName || !email || !password) {
+        return { data: 'Missing required fields', statusCode: 400 }
     }
-    const hashedpassword = await bcrypt.hashSync(password,10)
-    const newUser =   new userModel({email , password:hashedpassword , firstName , lastName})
 
-    await newUser.save()
+    const findUser = await userModel.findOne({ email })
+    if (findUser) {
+        return { data: 'user already exists', statusCode: 400 }
+    }
 
-    return {data : generateToken({firstName,lastName,email}) , statusCode:201}
+    const hashedpassword = bcrypt.hashSync(password, 10)
+    const newUser = new userModel({ email, password: hashedpassword, firstName, lastName })
+
+    try {
+        await newUser.save()
+    } catch (err: any) {
+        return { data: err.message || 'Invalid user data', statusCode: 400 }
+    }
+
+    return { data: generateToken({ firstName, lastName, email }), statusCode: 201 }
 }
 
 interface loginData {
