@@ -1,5 +1,5 @@
 import express, { Request } from 'express'
-import {GetActiveCartForUser} from "../services/cartServices"
+import {addItemToCart, GetActiveCartForUser} from "../services/cartServices"
 import validateJWT from '../middleware/vaildateJWT'
 import mongoose from 'mongoose'
 
@@ -31,6 +31,12 @@ router.get('/',
       const message = error instanceof Error ? error.message : 'Internal server error'
       res.status(500).send({error: message})
     }
+  })
+  router.post('/items',validateJWT,async(req,res)=>{
+     const userId= req?.user?._id
+    const {productId, productid, quantity} = req.body
+    const response = await addItemToCart({userId,productid: productId ?? productid,quantity})
+     res.status(response.statusCode).send(response.data)
   })
 
 export default router

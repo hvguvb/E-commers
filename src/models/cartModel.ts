@@ -11,7 +11,7 @@ export interface IcardItem{
 }
 
 
-export interface Icart extends Document{
+export interface Icart{
 
     userID : ObjectId | string
     itmes : IcardItem[]
