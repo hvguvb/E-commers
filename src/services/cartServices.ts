@@ -2,6 +2,25 @@ import mongoose from 'mongoose';
 import {cartModel} from "../models/cartModel";
 import productModel from '../models/productModel';
 
+const formatCartResponse = (cart: any) => {
+  const cartObject = typeof cart?.toObject === 'function' ? cart.toObject() : cart
+
+  return {
+    _id: cartObject._id,
+    userID: cartObject.userID,
+    totalprice: cartObject.totalprice,
+    status: cartObject.status,
+    itmes: Array.isArray(cartObject.itmes)
+      ? cartObject.itmes.map((item: any) => ({
+          _id: item._id,
+          product: item.product,
+          uniprice: item.uniprice,
+          quantaty: item.quantaty,
+        }))
+      : [],
+  }
+}
+
 interface IcartForUser{
     userID: string
 }
@@ -64,16 +83,54 @@ const updatedCart = await cart.save()
 
 
 return {
-  data: {
-    message: "Item added to cart",
-    item: {
-      product: product.toObject(),
-      quantity,
-      uniprice: product.price,
-      totalprice: product.price * quantity
-    }
-  },
+  data: formatCartResponse(updatedCart),
   statusCode:200
 }
 
 }
+
+interface updateItemInCart {
+    productid : any,
+    userId: string,
+    quantity: number
+
+}
+
+export const updateItemInCart = async ({productid,quantity,userId}:updateItemInCart)=>{
+
+const cart = await GetActiveCartForUser({userID:userId})
+const existingItemIncart = cart.itmes.find((item:any)=>item.product.toString() === productid)
+    if(!existingItemIncart){
+        return {data: "Item not found in cart",statusCode:404}
+      }
+      const product = await productModel.findById(productid)
+
+      if (!product){
+          return {data: "Product not found",statusCode:404}
+      }
+
+      if(product.stock < quantity){
+          return {data: "Insufficient stock",statusCode:400}
+      }
+    const otherCartItems = cart.itmes.filter((item:any)=>item.product.toString()!==productid)
+
+    console.log(otherCartItems)
+
+    let total = otherCartItems.reduce((sum:any,product:any)=>{
+      sum +=product.uniprice * product.quantaty
+      return sum
+    },0)
+    
+        existingItemIncart.quantaty = quantity
+    total += existingItemIncart.uniprice * quantity
+    cart.totalprice = total  
+    const updatedCart = await cart.save()
+    return {data: formatCartResponse(updatedCart), statusCode:200}
+  }
+
+
+
+
+
+
+
