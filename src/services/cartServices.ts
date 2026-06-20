@@ -48,6 +48,23 @@ export const GetActiveCartForUser = async ({userID}:GetActiveCartForUser)=>{
   }
   return cart
 }
+
+interface ClearAllItems {
+  userId: string
+
+}
+export const clearAllItems = async ({userId}:ClearAllItems)=>{
+
+  const cart = await GetActiveCartForUser({userID: userId})
+  cart.itmes = []
+  cart.totalprice = 0
+  const updatedCart = await cart.save()
+  return {data: updatedCart, statusCode:200}
+}
+
+
+
+
 interface addItemToCartData {
     productid : any,
     userId: string,

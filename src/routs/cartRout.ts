@@ -1,5 +1,5 @@
 import express, { Request } from 'express'
-import { addItemToCart, GetActiveCartForUser, updateItemInCart, deleteItemFromCart } from '../services/cartServices'
+import { addItemToCart, GetActiveCartForUser, updateItemInCart, deleteItemFromCart ,clearAllItems } from '../services/cartServices'
 import validateJWT from '../middleware/vaildateJWT'
 import mongoose from 'mongoose'
 
@@ -77,5 +77,13 @@ router.delete('/items/:productId', validateJWT,async (req: Request, res)=>{
   const response = await deleteItemFromCart({userId, productid: productId})
     res.status(response.statusCode).send(response.data)  
 })
+
+
+router.delete('/', validateJWT, async (req: Request, res: express.Response) => {
+  const userId = req?.user?._id
+  const response = await clearAllItems({ userId })
+  res.status(response.statusCode).send(response.data)
+})
+
 
 export default router
