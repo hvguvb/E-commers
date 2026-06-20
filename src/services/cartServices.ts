@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import {cartModel} from "../models/cartModel";
+import {cartModel, IcardItem} from "../models/cartModel";
 import productModel from '../models/productModel';
 
 const formatCartResponse = (cart: any) => {
@@ -114,13 +114,8 @@ const existingItemIncart = cart.itmes.find((item:any)=>item.product.toString() =
       }
     const otherCartItems = cart.itmes.filter((item:any)=>item.product.toString()!==productid)
 
-    console.log(otherCartItems)
+    let total = calculatecartTOtalPrice({cartItems: otherCartItems})
 
-    let total = otherCartItems.reduce((sum:any,product:any)=>{
-      sum +=product.uniprice * product.quantaty
-      return sum
-    },0)
-    
         existingItemIncart.quantaty = quantity
     total += existingItemIncart.uniprice * quantity
     cart.totalprice = total  
@@ -128,9 +123,39 @@ const existingItemIncart = cart.itmes.find((item:any)=>item.product.toString() =
     return {data: formatCartResponse(updatedCart), statusCode:200}
   }
 
+interface deleteItemFromCart {
+    productid : any,
+    userId: string,
+
+}
+
+export const deleteItemFromCart = async ({productid, userId}:deleteItemFromCart)=>{
+  const cart = await GetActiveCartForUser({userID:userId})
+  const existingItemIncart = cart.itmes.find((item:any)=>item.product.toString() === productid)
+  
+  if(!existingItemIncart){
+        return {data: "Item not found in cart",statusCode:404}
+      }
+  const otherCartItems = cart.itmes.filter((item:any)=>item.product.toString()!==productid)
+
+  let total = calculatecartTOtalPrice({cartItems: otherCartItems})
+
+  cart.itmes = otherCartItems
+  cart.totalprice = total
+  const updatedCart = await cart.save()
+    return {data: formatCartResponse(updatedCart), statusCode:200}
+}
 
 
-
-
-
+const calculatecartTOtalPrice = ({
+  cartItems,
+}:{
+  cartItems: IcardItem[]
+})=>{
+    let total = cartItems.reduce((sum:any,product:any)=>{
+      sum +=product.uniprice * product.quantaty
+      return sum
+        },0)
+    return total
+}
 

@@ -1,5 +1,5 @@
 import express, { Request } from 'express'
-import { addItemToCart, GetActiveCartForUser, updateItemInCart } from '../services/cartServices'
+import { addItemToCart, GetActiveCartForUser, updateItemInCart, deleteItemFromCart } from '../services/cartServices'
 import validateJWT from '../middleware/vaildateJWT'
 import mongoose from 'mongoose'
 
@@ -69,6 +69,13 @@ router.put('/items', validateJWT, async (req: Request, res) => {
     const message = error instanceof Error ? error.message : 'Internal server error'
     res.status(500).send({ error: message })
   }
+})
+
+router.delete('/items/:productId', validateJWT,async (req: Request, res)=>{
+  const userId = req?.user?._id
+  const { productId } = req.params
+  const response = await deleteItemFromCart({userId, productid: productId})
+    res.status(response.statusCode).send(response.data)  
 })
 
 export default router
