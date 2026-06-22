@@ -9,7 +9,7 @@ export const getAllProducts = async ()=>{
 
 
 export const seedInitialProducts = async ()=>{
-    const products =[
+    try {const products =[
         {name : "ASUS Laptop",price : 1000,image : "https://www.paradigit.nl/picture/21764364/380/300",stock:30},
         {name : "Product 2",price : 10.99,image : "image2.jpg",stock:33},
         {name : "Product 3",price : 10.99,image : "image3.jpg",stock:99},
@@ -25,7 +25,11 @@ export const seedInitialProducts = async ()=>{
     if(existingProducts.length === 0){
         await productModel.insertMany(products)
         
+    }}
+    catch (error) {
+        console.error("Error seeding products:", error)
     }
+    
 
 
 }
