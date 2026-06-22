@@ -54,7 +54,7 @@ export const login = async ({email , password}: loginData)=>{
 
 const generateToken = (data : any)=>{
 
-    return jwt.sign(data,"e*Ha-sR}XW7`bhz")
+    return jwt.sign(data, process.env.JWT_SECRET || '' )
 }
 
 

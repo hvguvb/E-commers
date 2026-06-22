@@ -1,16 +1,20 @@
+import dotenv from 'dotenv';
 import express from 'express';
 import mongoose from 'mongoose';
 import userRoute from './routs/userRout';
 import { seedInitialProducts } from './services/productService';
 import productRoute from './routs/productRout'
 import cartRouter from './routs/cartRout'
+
+dotenv.config()
+
 const app = express()
 const PORT=3001
 
 app.use(express.json())
 
 mongoose
-.connect("mongodb://localhost:27017/e-ecommoric")
+.connect(process.env.DATABASE_URL || "")
 .then(()=>console.log("DB connected"))
 .catch((err)=>console.log("DB connection error",err))
 seedInitialProducts()
