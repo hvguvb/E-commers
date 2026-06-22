@@ -1,6 +1,8 @@
 import mongoose from 'mongoose';
 import {cartModel, IcardItem} from "../models/cartModel";
 import productModel from '../models/productModel';
+import { IorderItem } from '../models/orderModel';
+import {orderModel} from '../models/orderModel';
 
 const formatCartResponse = (cart: any) => {
   const cartObject = typeof cart?.toObject === 'function' ? cart.toObject() : cart
@@ -175,4 +177,49 @@ const calculatecartTOtalPrice = ({
         },0)
     return total
 }
+
+interface checkout {
+    userId: string,
+    address: string
+}
+
+export const checkout = async ({userId, address}:checkout)=>{
+
+  if(!address){
+    return {data:"Address is required",statusCode:400}
+  }
+  const orderItems: IorderItem[] = []
+  const cart = await GetActiveCartForUser({userID:userId})
+
+  for(const item of cart.itmes){
+    const product = await productModel.findById(item.product)
+
+    if(!product){
+        return {data: "Product not found",statusCode:404}
+    }
+
+    const orderItem : IorderItem = { 
+        productTitle : product.name,
+        productImage: product.image,
+        uniprice: item.uniprice,
+        quantity : item.quantaty
+
+    }
+    orderItems.push(orderItem)
+  }
+  const orderData = await orderModel.create({
+    orderItems,
+    totalPrice : cart.totalprice,
+    address,
+    userID : userId,
+
+
+
+  })
+  cart.status = 'completed'
+  await cart.save()
+  return {data:orderData, statusCode:200}
+}
+
+
 
