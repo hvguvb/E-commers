@@ -20,7 +20,7 @@ const validateJWT = async (req : CustomRequest, res : Response, next : NextFunct
       return
     }
 
-    const payload = jwt.verify(token, "e*Ha-sR}XW7`bhz") as any
+    const payload = jwt.verify(token, process.env.JWT_SECRET || "") as any
     if (!payload){
       res.status(403).send("invalid token")
       return
