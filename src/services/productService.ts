@@ -10,14 +10,25 @@ export const getAllProducts = async ()=>{
 
 export const seedInitialProducts = async ()=>{
     try {const products =[
-        {name : "ASUS Laptop",price : 1000,image : "https://www.paradigit.nl/picture/21764364/380/300",stock:30},
-        {name : "Product 2",price : 10.99,image : "image2.jpg",stock:33},
-        {name : "Product 3",price : 10.99,image : "image3.jpg",stock:99},
-        {name : "Product 4",price : 10.99,image : "image4.jpg",stock:46},
-        {name : "Product 5",price : 10.99,image : "image5.jpg",stock:200},
-        {name : "Product 6",price : 10.99,image : "image6.jpg",stock:80},
-        {name : "Product 7",price : 10.99,image : "image7.jpg",stock:700}
+        {
+            name : "Dell Laptop",
+            price : 200,
+            image : "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400",
+            stock : 24
+        },
 
+        {
+            name : "Asus Laptop",
+            price : 5600,
+            image : "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=400",
+            stock : 25
+        },
+        {
+            name : " Razer Laptop",
+            price : 230,
+            image : "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400",
+            stock : 29
+        },
 
     ]
 
