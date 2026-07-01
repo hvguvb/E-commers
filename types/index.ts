@@ -1,10 +1,13 @@
-import dotenv from 'dotenv'
+import dotenv from 'dotenv';
 import express from 'express';
 import mongoose from 'mongoose';
-import userRoute from './routs/userRout';
-import { seedInitialProducts } from './services/productService';
-import productRoute from './routs/productRout'
-import cartRouter from './routs/cartRout'
+import userRoute from '../src/routs/userRout';
+import { seedInitialProducts } from '../src/services/productService';
+import productRoute from '../src/routs/productRout'
+import cartRouter from '../src/routs/cartRout'
+
+dotenv.config()
+
 const app = express()
 const PORT=3001
 dotenv.config()
