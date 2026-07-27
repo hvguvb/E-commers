@@ -5,14 +5,14 @@ import userRoute from './routs/userRout';
 import { seedInitialProducts } from './services/productService';
 import productRoute from './routs/productRout'
 import cartRouter from './routs/cartRout'
-
+import cors from 'cors'
 dotenv.config()
 
 const app = express()
 const PORT=3001
 dotenv.config()
 app.use(express.json())
-
+app.use(cors());
 mongoose
 .connect(process.env.DATABASE_URL || "")
 .then(()=>console.log("DB connected"))
