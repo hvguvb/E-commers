@@ -12,12 +12,12 @@ interface registerData {
 
 export const register =async ({ firstName , lastName, email , password}: registerData)=>{
     if (!firstName || !lastName || !email || !password) {
-        return { data: 'Missing required fields', statusCode: 400 }
+        return { data: { error: 'Missing required fields' }, statusCode: 400 }
     }
 
     const findUser = await userModel.findOne({ email })
     if (findUser) {
-        return { data: 'user already exists', statusCode: 400 }
+        return { data: { error: 'user already exists' }, statusCode: 400 }
     }
 
     const hashedpassword = bcrypt.hashSync(password, 10)
@@ -26,10 +26,10 @@ export const register =async ({ firstName , lastName, email , password}: registe
     try {
         await newUser.save()
     } catch (err: any) {
-        return { data: err.message || 'Invalid user data', statusCode: 400 }
+        return { data: { error: err.message || 'Invalid user data' }, statusCode: 400 }
     }
 
-    return { data: generateToken({ firstName, lastName, email }), statusCode: 201 }
+    return { data: { token: generateToken({ firstName, lastName, email }) }, statusCode: 201 }
 }
 
 interface loginData {
@@ -41,14 +41,14 @@ export const login = async ({email , password}: loginData)=>{
     const findUser = await userModel.findOne({email})
 
     if(!findUser){
-        return {data : "user not found", statusCode:400}
+        return {data : { error: "user not found" }, statusCode:400}
     }
     const isPasswordValid = await bcrypt.compare(password , findUser.password)
 
     if(isPasswordValid){
-        return {data : generateToken({email , firstName : findUser.firstName,lastName : findUser.lastName})  , statusCode:200}
+        return {data : { token: generateToken({email , firstName : findUser.firstName,lastName : findUser.lastName}) } , statusCode:200}
     }
-    return {data : "user not found", statusCode:400}
+    return {data : { error: "user not found" }, statusCode:400}
 }
 
 

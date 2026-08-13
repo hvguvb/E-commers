@@ -16,7 +16,7 @@ import { login, register } from '../services/userService';
         }
 
         const {statusCode , data} = await register({firstName , lastName , email, password})
-        res.status(statusCode).send(data)
+        res.status(statusCode).json(data)
         }
             catch (error) {
                 console.error('Error registering user:', error)
@@ -29,7 +29,7 @@ import { login, register } from '../services/userService';
         try{
         const {email , password}= req.body
         const {statusCode , data} = await login({email , password})
-        res.status(statusCode).send(data)
+        res.status(statusCode).json(data)
         }
          catch (error) {
             console.error('Error logging in user:', error)
