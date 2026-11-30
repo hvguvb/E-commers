@@ -11,11 +11,11 @@ import Tooltip from '@mui/material/Tooltip';
 import MenuItem from '@mui/material/MenuItem';
 import AdbIcon from '@mui/icons-material/Adb';
 import { useAuth } from '../context/Auth/AuthContext';
-
-const settings = ['Profile', 'Account', 'Dashboard', 'Logout'];
-
+import Button from '@mui/material/Button';
+import { useNavigate } from 'react-router-dom';
 function Navbar() {
-  const {userName,token}= useAuth()
+  const navigate = useNavigate();
+  const {userName,token,logout, isAuthenticated}= useAuth()
   const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(null);
 
 
@@ -26,6 +26,13 @@ function Navbar() {
 
   const handleCloseUserMenu = () => {
     setAnchorElUser(null);
+  };
+const handleLogin = () => {
+  navigate("/login");
+}
+  const handleLogout = () => {
+    handleCloseUserMenu();
+    logout();
   };
     console.log ("from Navbar",{userName,token})
   return (
@@ -53,10 +60,18 @@ function Navbar() {
 
           
           <Box sx={{ flexGrow: 0 }}>
-            <Tooltip title="Open settings">
-              <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                <Avatar alt="Remy Sharp" src="/static/images/avatar/2.jpg" />
-              </IconButton>
+            {isAuthenticated ?
+             <>
+             <Tooltip title="Open settings">
+              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 2 }}>
+                <Typography variant="h6">{userName || 'User'}</Typography>
+                <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
+                  <Avatar
+                    alt={userName || 'User'}
+                    src="/static/images/avatar/2.jpg"
+                  />
+                </IconButton>
+              </Box>
             </Tooltip>
             <Menu
               sx={{ mt: '45px' }}
@@ -74,12 +89,18 @@ function Navbar() {
               open={Boolean(anchorElUser)}
               onClose={handleCloseUserMenu}
             >
-              {settings.map((setting) => (
-                <MenuItem key={setting} onClick={handleCloseUserMenu}>
-                  <Typography sx={{ textAlign: 'center' }}>{setting}</Typography>
+              <MenuItem onClick={handleCloseUserMenu}>
+                  <Typography>My Orders</Typography>
                 </MenuItem>
-              ))}
+              <MenuItem onClick={handleLogout}>
+                  <Typography>Logout</Typography>
+                </MenuItem>
+              
             </Menu>
+            </>:<Button variant="contained" color='success' onClick = {handleLogin} >
+              Login
+            </Button>}
+            
           </Box>
           </Box>
         </Toolbar>

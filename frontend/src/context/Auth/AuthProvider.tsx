@@ -18,8 +18,17 @@ const AuthProvider: FC<PropsWithChildren> = ({ children }) => {
     localStorage.setItem("token", normalizedToken)
   }
 
+  const logout = () => {
+    setUserName(null)
+    setToken(null)
+    localStorage.removeItem("username")
+    localStorage.removeItem("token")
+  }
+
+  const isAuthenticated = !!userName && !!token
+
   return (
-    <AuthContext.Provider value={{ userName, token , login }}>
+    <AuthContext.Provider value={{ userName, token , login, logout , isAuthenticated }}>
       {children}
     </AuthContext.Provider>
   );
