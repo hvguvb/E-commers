@@ -13,23 +13,23 @@ import AdbIcon from '@mui/icons-material/Adb';
 import { useAuth } from '../context/Auth/AuthContext';
 import Button from '@mui/material/Button';
 import { useNavigate } from 'react-router-dom';
-
+import ShoppingCart from '@mui/icons-material/ShoppingCart';
+import Badge from '@mui/material/Badge';
 
 
 
 
 function Navbar() {
-
   const navigate = useNavigate();
-
   const {userName,token,logout, isAuthenticated}= useAuth()
   const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(null);
-
-
   const handleOpenUserMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorElUser(event.currentTarget);
   };
 
+  const handleCart = () => {
+    navigate("/cart");
+  };
 
   const handleCloseUserMenu = () => {
     setAnchorElUser(null);
@@ -67,7 +67,12 @@ const handleLogin = () => {
           
 
           
-          <Box sx={{ flexGrow: 0 }}>
+          <Box sx={{ gap: 4, alignItems: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'row' }}>
+            <IconButton aria-label = "cart" onClick = {handleCart}>
+              <Badge badgeContent={4} color="secondary">
+              <ShoppingCart sx={{color : '#ffffff'}}/>
+              </Badge>
+            </IconButton>
             {isAuthenticated ?
              <>
              <Tooltip title="Open settings">
