@@ -13,8 +13,15 @@ import AdbIcon from '@mui/icons-material/Adb';
 import { useAuth } from '../context/Auth/AuthContext';
 import Button from '@mui/material/Button';
 import { useNavigate } from 'react-router-dom';
+
+
+
+
+
 function Navbar() {
+
   const navigate = useNavigate();
+
   const {userName,token,logout, isAuthenticated}= useAuth()
   const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(null);
 
@@ -33,6 +40,7 @@ const handleLogin = () => {
   const handleLogout = () => {
     handleCloseUserMenu();
     logout();
+    navigate("/login");
   };
     console.log ("from Navbar",{userName,token})
   return (
