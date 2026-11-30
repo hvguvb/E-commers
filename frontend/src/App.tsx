@@ -5,6 +5,7 @@ import RegisterPage from "./pages/RegisterPage"
 import AuthProvider from "./context/Auth/AuthProvider"
 import LoginPage from "./pages/loginPage"
 import CartPage from "./pages/CartPage"
+import ProtectedRoutes from "./components/ProtectedRouts"
 function App() {
 
   return (
@@ -15,8 +16,10 @@ function App() {
       <Route path="/" element ={<HomePage/>}/>
       <Route path= "/register" element={<RegisterPage/>} />
       <Route path= "/login" element={<LoginPage/>} />
+      <Route element = {<ProtectedRoutes/>}>
       <Route path= "/cart" element={<CartPage/>} />
-
+      <Route element = {<ProtectedRoutes/>}/>
+      </Route>
 
     </Routes>    
     </BrowserRouter>
