@@ -15,12 +15,14 @@ import Button from '@mui/material/Button';
 import { useNavigate } from 'react-router-dom';
 import ShoppingCart from '@mui/icons-material/ShoppingCart';
 import Badge from '@mui/material/Badge';
+import { useCart } from '../context/cart/CartContext';
 
 
 
 
 function Navbar() {
   const navigate = useNavigate();
+  const {cartItems} = useCart()
   const {userName,token,logout, isAuthenticated}= useAuth()
   const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(null);
   const handleOpenUserMenu = (event: React.MouseEvent<HTMLElement>) => {
@@ -48,6 +50,7 @@ const handleLogin = () => {
       <Container maxWidth="xl">
         <Toolbar disableGutters>
           <Box sx= {{display: "flex", flexDirection: "row" , justifyContent : "space-between",alignItems:"center",width :"100%"}}>
+            <button  onClick={() => navigate("/")} style={{backgroundColor:"transparent",border:"none",cursor:"pointer"}}>
             <Box sx={{display:"flex",flexDirection: "row"}}>
               <AdbIcon sx={{ display: 'flex' , mr: 1 }} />
               <Typography
@@ -64,12 +67,12 @@ const handleLogin = () => {
                 Tech Store
               </Typography>
             </Box>
-          
+            </button>
 
           
           <Box sx={{ gap: 4, alignItems: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'row' }}>
             <IconButton aria-label = "cart" onClick = {handleCart}>
-              <Badge badgeContent={4} color="secondary">
+              <Badge badgeContent={cartItems.length} color="secondary">
               <ShoppingCart sx={{color : '#ffffff'}}/>
               </Badge>
             </IconButton>
