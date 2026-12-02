@@ -35,15 +35,21 @@ const creatCartForUser = async ({userID}:IcartForUser)=>{
 
 interface GetActiveCartForUser{
     userID: string 
+    populateProducts? :boolean
 }
 
-export const GetActiveCartForUser = async ({userID}:GetActiveCartForUser)=>{
+export const GetActiveCartForUser = async ({userID, populateProducts}:GetActiveCartForUser)=>{
   if (!mongoose.Types.ObjectId.isValid(userID)){
     throw new Error("Invalid userID format")
   }
 
   const objectId = new mongoose.Types.ObjectId(userID)
-  let cart = await cartModel.findOne({userID: objectId, status:'active'})
+  let cart
+  if (populateProducts) {
+    cart = await cartModel.findOne({userID: objectId, status:'active'}).populate('itmes.product')
+  } else {
+    cart = await cartModel.findOne({userID: objectId, status:'active'})
+  }
 
   if (!cart){
     cart = await creatCartForUser({userID})
@@ -97,12 +103,12 @@ if(product.stock < quantity){
 cart.itmes.push({product: productid, uniprice: product.price, quantaty: quantity})
 
 cart.totalprice += product.price * quantity
-const updatedCart = await cart.save()
+await cart.save()
 
 
 
 return {
-  data: formatCartResponse(updatedCart),
+  data: await GetActiveCartForUser({userID:userId, populateProducts:true}),
   statusCode:200
 }
 
@@ -138,8 +144,8 @@ const existingItemIncart = cart.itmes.find((item:any)=>item.product.toString() =
         existingItemIncart.quantaty = quantity
     total += existingItemIncart.uniprice * quantity
     cart.totalprice = total  
-    const updatedCart = await cart.save()
-    return {data: formatCartResponse(updatedCart), statusCode:200}
+    cart.save()
+    return {data:await GetActiveCartForUser({userID:userId, populateProducts:true}), statusCode:200}
   }
 
 interface deleteItemFromCart {
@@ -161,8 +167,8 @@ export const deleteItemFromCart = async ({productid, userId}:deleteItemFromCart)
 
   cart.itmes = otherCartItems
   cart.totalprice = total
-  const updatedCart = await cart.save()
-    return {data: formatCartResponse(updatedCart), statusCode:200}
+  await cart.save()
+    return {data:await GetActiveCartForUser({userID:userId, populateProducts:true}), statusCode:200}
 }
 
 

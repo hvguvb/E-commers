@@ -42,7 +42,7 @@ router.get('/',validateJWT,async (req, res) => {
                 return res.status(400).send({ error: 'Invalid user id in token' })
               }
 
-          const cart = await GetActiveCartForUser({ userID: userid })
+          const cart = await GetActiveCartForUser({ userID: userid , populateProducts: true })
           res.status(200).send(formatCartResponse(cart))
     } 
     catch (error) {
