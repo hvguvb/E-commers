@@ -6,10 +6,12 @@ import AuthProvider from "./context/Auth/AuthProvider"
 import LoginPage from "./pages/loginPage"
 import CartPage from "./pages/CartPage"
 import ProtectedRoutes from "./components/ProtectedRouts"
+import CartProvider from "./context/cart/CartProvider"
 function App() {
 
   return (
     <AuthProvider>
+    <CartProvider>
     <BrowserRouter>
     <Navbar/>
     <Routes>
@@ -23,6 +25,7 @@ function App() {
 
     </Routes>    
     </BrowserRouter>
+    </CartProvider>
     </AuthProvider>
   )
 }
