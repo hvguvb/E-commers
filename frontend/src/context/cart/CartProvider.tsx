@@ -152,8 +152,35 @@ const CartProvider: FC<PropsWithChildren> = ({ children }) => {
         setError('An error occurred while clearing cart')
     }
   }
+
+  const checkout = async (address: string) => {
+    try{
+        const response = await fetch(`${BASE_URL}/cart/checkout`,{
+            method:"post",
+            headers:{
+                'Content-Type' : 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                address
+            })
+        })
+        if (!response.ok) {
+            setError('Failed to place order')
+            return false
+        }
+        // the backend marks this cart as completed, so start fresh
+        setCartItems([])
+        setTotalAmount(0)
+        return true
+    }catch(err){
+        console.error('Checkout error:', err)
+        setError('An error occurred while placing order')
+        return false
+    }
+  }
   return (
-    <CartContext.Provider value={{cartItems , totalAmount , addItemToCart , updateItemInCart , removeItemFromCart , clearCart }}>
+    <CartContext.Provider value={{cartItems , totalAmount , addItemToCart , updateItemInCart , removeItemFromCart , clearCart , checkout }}>
       {children}
     </CartContext.Provider>
   );

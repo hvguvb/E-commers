@@ -8,8 +8,9 @@ interface CartContextType{
     updateItemInCart : (productId: string, quantity: number) => void
     removeItemFromCart : (productId: string) => void
     clearCart : () => void
+    checkout : (address: string) => Promise<boolean>
 }
 
-export const CartContext = createContext<CartContextType>({cartItems:[], totalAmount: 0, addItemToCart: () => {}, updateItemInCart: () => {}, removeItemFromCart: () => {}, clearCart: () => {}})
+export const CartContext = createContext<CartContextType>({cartItems:[], totalAmount: 0, addItemToCart: () => {}, updateItemInCart: () => {}, removeItemFromCart: () => {}, clearCart: () => {}, checkout: async () => false})
 
 export const useCart = ()=> useContext(CartContext)

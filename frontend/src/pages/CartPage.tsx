@@ -2,9 +2,11 @@ import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/cart/CartContext";
 
 const CartPage = () => {
+  const navigate = useNavigate();
   const {
     cartItems,
     totalAmount,
@@ -104,7 +106,16 @@ const CartPage = () => {
             <Button variant="contained" color="error" onClick={clearCart}>
               Clear Cart
             </Button>
-            <Typography variant="h6">Total: ${totalAmount}</Typography>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+              <Typography variant="h6">Total: ${totalAmount}</Typography>
+              <Button
+                variant="contained"
+                disabled={cartItems.length === 0}
+                onClick={() => navigate("/checkout")}
+              >
+                Checkout
+              </Button>
+            </Box>
           </Box>
         </>
       )}
