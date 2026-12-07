@@ -1,10 +1,12 @@
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
 import { useCart } from "../context/cart/CartContext";
 
 const CartPage = () => {
-  const { cartItems, totalAmount } = useCart();
+  const { cartItems, totalAmount, updateItemInCart, removeItemFromCart } =
+    useCart();
 
   return (
     <Container sx={{ mt: 2 }}>
@@ -44,7 +46,45 @@ const CartPage = () => {
                   </Typography>
                 </Box>
               </Box>
-              <Typography>${item.quantity * item.unitPrice}</Typography>
+              <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                  <Button
+                    variant="outlined"
+                    size="small"
+                    sx={{ minWidth: 32 }}
+                    disabled={item.quantity <= 1}
+                    onClick={() =>
+                      updateItemInCart(item.productId, item.quantity - 1)
+                    }
+                  >
+                    -
+                  </Button>
+                  <Typography sx={{ minWidth: 24, textAlign: "center" }}>
+                    {item.quantity}
+                  </Typography>
+                  <Button
+                    variant="outlined"
+                    size="small"
+                    sx={{ minWidth: 32 }}
+                    onClick={() =>
+                      updateItemInCart(item.productId, item.quantity + 1)
+                    }
+                  >
+                    +
+                  </Button>
+                </Box>
+                <Typography sx={{ minWidth: 60, textAlign: "right" }}>
+                  ${item.quantity * item.unitPrice}
+                </Typography>
+                <Button
+                  variant="outlined"
+                  color="error"
+                  size="small"
+                  onClick={() => removeItemFromCart(item.productId)}
+                >
+                  Remove
+                </Button>
+              </Box>
             </Box>
           ))}
 

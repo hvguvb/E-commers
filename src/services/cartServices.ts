@@ -144,7 +144,7 @@ const existingItemIncart = cart.itmes.find((item:any)=>item.product.toString() =
         existingItemIncart.quantaty = quantity
     total += existingItemIncart.uniprice * quantity
     cart.totalprice = total  
-    cart.save()
+    await cart.save()
     return {data:await GetActiveCartForUser({userID:userId, populateProducts:true}), statusCode:200}
   }
 
