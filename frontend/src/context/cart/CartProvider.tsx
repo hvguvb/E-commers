@@ -128,8 +128,32 @@ const CartProvider: FC<PropsWithChildren> = ({ children }) => {
         setError('An error occurred while removing item from cart')
     }
   }
+
+  const clearCart = async () => {
+    try{
+        const response = await fetch(`${BASE_URL}/cart`,{
+            method:"delete",
+            headers:{
+                'Authorization': `Bearer ${token}`
+            }
+        })
+        if (!response.ok) {
+            setError('Failed to clear cart')
+            return
+        }
+        const cartData = await response.json()
+        if (!cartData){
+            setError('Failed to retrieve cart data')
+            return
+        }
+        mapCart(cartData)
+    }catch(err){
+        console.error('Clear cart error:', err)
+        setError('An error occurred while clearing cart')
+    }
+  }
   return (
-    <CartContext.Provider value={{cartItems , totalAmount , addItemToCart , updateItemInCart , removeItemFromCart }}>
+    <CartContext.Provider value={{cartItems , totalAmount , addItemToCart , updateItemInCart , removeItemFromCart , clearCart }}>
       {children}
     </CartContext.Provider>
   );

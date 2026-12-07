@@ -5,8 +5,13 @@ import Button from "@mui/material/Button";
 import { useCart } from "../context/cart/CartContext";
 
 const CartPage = () => {
-  const { cartItems, totalAmount, updateItemInCart, removeItemFromCart } =
-    useCart();
+  const {
+    cartItems,
+    totalAmount,
+    updateItemInCart,
+    removeItemFromCart,
+    clearCart,
+  } = useCart();
 
   return (
     <Container sx={{ mt: 2 }}>
@@ -88,7 +93,17 @@ const CartPage = () => {
             </Box>
           ))}
 
-          <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 2 }}>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              mt: 2,
+            }}
+          >
+            <Button variant="contained" color="error" onClick={clearCart}>
+              Clear Cart
+            </Button>
             <Typography variant="h6">Total: ${totalAmount}</Typography>
           </Box>
         </>
