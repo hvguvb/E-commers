@@ -8,6 +8,7 @@ import CartPage from "./pages/CartPage"
 import ProtectedRoutes from "./components/ProtectedRouts"
 import CartProvider from "./context/cart/CartProvider"
 import CheckoutPage from "./pages/CheckoutPage"
+import MyOrdersPage from "./pages/MyOrdersPage"
 function App() {
 
   return (
@@ -22,6 +23,7 @@ function App() {
       <Route element = {<ProtectedRoutes/>}>
       <Route path= "/cart" element={<CartPage/>} />
       <Route path= "/checkout" element={<CheckoutPage/>} />
+      <Route path= "/my-orders" element={<MyOrdersPage/>} />
       </Route>
 
     </Routes>    

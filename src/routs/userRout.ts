@@ -1,5 +1,6 @@
-import express from 'express';
-import { login, register } from '../services/userService';
+import express, { Request } from 'express';
+import { getMyOrders, login, register } from '../services/userService';
+import validateJWT from '../middleware/vaildateJWT';
 
     const router =  express.Router()
 
@@ -33,6 +34,18 @@ import { login, register } from '../services/userService';
         }
          catch (error) {
             console.error('Error logging in user:', error)
+            res.status(500).send({ error: 'Internal server error' })
+        }
+    })
+
+    router.get('/my-orders', validateJWT, async (req: Request, res) => {
+        try {
+            const userId = req?.user?._id
+            const { statusCode, data } = await getMyOrders({ userId })
+            res.status(statusCode).send(data)
+        }
+        catch (error) {
+            console.error('Error fetching orders:', error)
             res.status(500).send({ error: 'Internal server error' })
         }
     })

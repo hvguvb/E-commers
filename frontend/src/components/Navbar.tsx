@@ -39,6 +39,10 @@ function Navbar() {
 const handleLogin = () => {
   navigate("/login");
 }
+  const handleMyOrders = () => {
+    handleCloseUserMenu();
+    navigate("/my-orders");
+  };
   const handleLogout = () => {
     handleCloseUserMenu();
     logout();
@@ -105,7 +109,7 @@ const handleLogin = () => {
               open={Boolean(anchorElUser)}
               onClose={handleCloseUserMenu}
             >
-              <MenuItem onClick={handleCloseUserMenu}>
+              <MenuItem onClick={handleMyOrders}>
                   <Typography>My Orders</Typography>
                 </MenuItem>
               <MenuItem onClick={handleLogout}>

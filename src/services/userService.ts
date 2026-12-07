@@ -1,4 +1,5 @@
 import userModel from "../models/userModle"
+import { orderModel } from "../models/orderModel"
 import bcrypt from "bcrypt"
 import jwt from "jsonwebtoken"
 interface registerData {
@@ -51,6 +52,16 @@ export const login = async ({email , password}: loginData)=>{
     return {data : { error: "user not found" }, statusCode:400}
 }
 
+
+interface getMyOrdersData {
+    userId : string
+}
+
+export const getMyOrders = async ({userId}: getMyOrdersData)=>{
+    // newest orders first (ObjectIds sort by creation time)
+    const orders = await orderModel.find({ userID: userId }).sort({ _id: -1 })
+    return { data: orders, statusCode: 200 }
+}
 
 const generateToken = (data : any)=>{
 
